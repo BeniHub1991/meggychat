@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Compte à Rebours jusqu'à Toi</title>
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           VARIABLES & THÈME (Palette chaleureuse et douce)
+           ========================================================= */
+        :root {
+            --bg-cream: #FDF8F5;
+            --card-white: #FFFFFF;
+            --blush: #E8B4BC;
+            --blush-light: #F7E8EA;
+            --terracotta: #C98474;
+            --terracotta-dark: #B06F60;
+            --gold: #D4AF37;
+            --gold-light: #F5EBD0;
+            --text-main: #4A3F3D;
+            --text-muted: #7F706D;
+            --border-soft: #EFE3DC;
+            --shadow-soft: 0 10px 28px -8px rgba(74, 63, 61, 0.08);
+            --shadow-hover: 0 14px 32px -6px rgba(201, 132, 116, 0.18);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-pill: 999px;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(232, 180, 188, 0.22) 0%, transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 35%);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           BANDEAU MODE PAPA (visible une fois déverrouillé)
+           ========================================================= */
+        .preview-banner {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--terracotta);
+            color: #FFFFFF;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(74, 63, 61, 0.15);
+        }
+
+        .preview-banner-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-banner-lock {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #FFFFFF;
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-banner-lock:hover {
+            background: rgba(255, 255, 255, 0.34);
+        }
+
+        /* =========================================================
+           CONTENEUR PRINCIPAL & EN-TÊTE
+           ========================================================= */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 16px 48px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--blush-light);
+            color: var(--terracotta-dark);
+            border: 1px solid rgba(232, 180, 188, 0.7);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.8vw, 3.1rem);
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.18;
+            margin-bottom: 10px;
+        }
+
+        .hero p.subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.95rem, 2vw, 1.08rem);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           TABLEAU DE BORD (Compte à rebours, Prochain paquet, Barre)
+           ========================================================= */
+        .dashboard {
+            background: var(--card-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 860px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dash-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            text-align: center;
+        }
+
+        .dash-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--terracotta);
+            margin-bottom: 10px;
+        }
+
+        .countdown-units {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .unit-box {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 8px 10px;
+            min-width: 58px;
+        }
+
+        .unit-val {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .unit-lbl {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .next-gift-highlight {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .next-gift-date {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-numbers {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .progress-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+        }
+
+        .progress-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: var(--border-soft);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blush), var(--terracotta), var(--gold));
+            border-radius: var(--radius-pill);
+            transition: width 0.6s ease;
+        }
+
+        /* =========================================================
+           FILTRES DU CALENDRIER
+           ========================================================= */
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .filter-btn {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blush);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           GRILLE DES 29 CARTES (épurée, sans SVG sur les vignettes)
+           ========================================================= */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 16px;
+        }
+
+        .gift-card {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 185px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            position: relative;
+            text-align: left;
+            width: 100%;
+            font-family: var(--font-sans);
+        }
+
+        .gift-card.locked {
+            opacity: 0.88;
+            background: #FCF9F7;
+            cursor: default;
+        }
+
+        .gift-card.unlocked {
+            cursor: pointer;
+            border-color: rgba(212, 175, 55, 0.55);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+        }
+
+        .gift-card.unlocked:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--terracotta);
+        }
+
+        .gift-card.opened {
+            border-color: rgba(232, 180, 188, 0.85);
+            background: var(--card-white);
+        }
+
+        .gift-card.special {
+            border-color: rgba(212, 175, 55, 0.65);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .packet-num {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .packet-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .sa-pill {
+            display: inline-block;
+            background: var(--blush-light);
+            color: var(--terracotta-dark);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .gift-card.special .sa-pill {
+            background: var(--gold-light);
+            color: #8A6D1B;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4px 0 10px;
+        }
+
+        .lock-line {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .hint-text {
+            font-size: 0.84rem;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .gift-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.38;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .status-locked {
+            background: #F1EAE6;
+            color: var(--text-muted);
+        }
+
+        .status-ready {
+            background: var(--gold-light);
+            color: #8A6D1B;
+        }
+
+        .status-opened {
+            background: var(--blush-light);
+            color: var(--terracotta-dark);
+        }
+
+        /* =========================================================
+           PANNEAU MODE PAPA : SUIVI DES ACHATS & BUDGET
+           ========================================================= */
+        .dad-panel {
+            margin-top: 40px;
+            background: var(--card-white);
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .dad-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-soft);
+            margin-bottom: 20px;
+        }
+
+        .dad-tag {
+            display: inline-block;
+            background: rgba(201, 132, 116, 0.14);
+            color: var(--terracotta-dark);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 8px;
+        }
+
+        .dad-panel h2 {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            color: var(--text-main);
+        }
+
+        .dad-panel-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .btn-dark {
+            background: var(--text-main);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 10px 18px;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-dark:hover {
+            opacity: 0.9;
+        }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 820px) {
+            .budget-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .budget-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .budget-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .budget-card.gold-border {
+            border-color: rgba(212, 175, 55, 0.55);
+        }
+
+        .budget-lbl {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .budget-val {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .budget-val.terracotta {
+            color: var(--terracotta-dark);
+        }
+
+        .budget-detail {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .shop-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .shop-filter-btn {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .shop-filter-btn.active {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+        }
+
+        table.shop-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            text-align: left;
+            min-width: 680px;
+        }
+
+        table.shop-table th {
+            background: var(--bg-cream);
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        table.shop-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: middle;
+        }
+
+        table.shop-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.shop-table tr.row-family {
+            background: rgba(232, 180, 188, 0.12);
+        }
+
+        table.shop-table tr.row-tobuy {
+            background: #FFFBF7;
+        }
+
+        .shop-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--terracotta);
+            cursor: pointer;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .chip-bought {
+            background: #E2F4EA;
+            color: #1F6E43;
+        }
+
+        .chip-tobuy {
+            background: #FCEFD9;
+            color: #9A6311;
+        }
+
+        .chip-family {
+            background: var(--blush-light);
+            color: var(--terracotta-dark);
+        }
+
+        /* =========================================================
+           PIED DE PAGE
+           ========================================================= */
+        footer {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .btn-dad-toggle {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-dad-toggle:hover {
+            border-color: var(--gold);
+            color: var(--text-main);
+        }
+
+        .btn-reset-link {
+            background: none;
+            border: none;
+            color: var(--terracotta);
+            text-decoration: underline;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           MODALES (Ouverture paquet & Mot de passe)
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(74, 63, 61, 0.48);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--bg-cream);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(74, 63, 61, 0.25);
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-box.small {
+            max-width: 370px;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-soft);
+            background: var(--card-white);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .modal-meta-pill {
+            display: inline-block;
+            background: var(--gold-light);
+            color: #8A6D1B;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--terracotta-dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .modal-svg-stage {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 16px;
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(74, 63, 61, 0.06);
+        }
+
+        .modal-svg-stage svg {
+            width: 132px;
+            height: 132px;
+        }
+
+        .modal-gift-name {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        .modal-message {
+            background: var(--card-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--terracotta);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 13px 20px;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta-dark);
+        }
+
+        .pwd-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-soft);
+            background: var(--card-white);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 12px 0 8px;
+            outline: none;
+        }
+
+        .pwd-input:focus {
+            border-color: var(--gold);
+        }
+
+        .pwd-error {
+            color: #B44134;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           CONFETTIS (Canvas en arrière-plan lors de l'ouverture)
+           ========================================================= */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 70;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Bandeau affiché lorsque le Mode Papa est déverrouillé -->
+    <div id="previewBanner" class="preview-banner hidden">
+        <div class="preview-banner-inner">
+            <span>Mode Aperçu (Papa) actif — Les 29 paquets et le suivi des achats sont déverrouillés.</span>
+            <button id="lockBannerBtn" class="btn-banner-lock" type="button">🔒 Verrouiller</button>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- En-tête -->
+        <header class="hero">
+            <div class="hero-badge">Calendrier de Grossesse • SA 12 à SA 40</div>
+            <h1>Notre Compte à Rebours jusqu'à Toi</h1>
+            <p class="subtitle">
+                Chaque dimanche du 27 décembre 2026 au 7 juillet 2027, une douce surprise numérotée t'attend pour célébrer l'arrivée de notre bébé.
+            </p>
+        </header>
+
+        <!-- Tableau de bord -->
+        <section class="dashboard" aria-label="Tableau de bord du compte à rebours">
+            <div class="dashboard-grid">
+                <!-- Compte à rebours jusqu'au terme -->
+                <div class="dash-card">
+                    <div class="dash-label">Rendez-vous le 07.07.2027</div>
+                    <div class="countdown-units">
+                        <div class="unit-box">
+                            <div id="cdDays" class="unit-val">--</div>
+                            <div class="unit-lbl">Jours</div>
+                        </div>
+                        <div class="unit-box">
+                            <div id="cdHours" class="unit-val">--</div>
+                            <div class="unit-lbl">Heures</div>
+                        </div>
+                        <div class="unit-box">
+                            <div id="cdMins" class="unit-val">--</div>
+                            <div class="unit-lbl">Min</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prochain paquet à ouvrir -->
+                <div class="dash-card">
+                    <div class="dash-label">Prochain paquet à ouvrir</div>
+                    <div id="nextGiftTitle" class="next-gift-highlight">Paquet n° 1</div>
+                    <div id="nextGiftDate" class="next-gift-date">Dimanche 27.12.2026 (SA 12)</div>
+                </div>
+
+                <!-- Progression -->
+                <div class="dash-card">
+                    <div class="dash-label">Progression des surprises</div>
+                    <div id="progressCount" class="progress-numbers">0 / 29</div>
+                    <div class="progress-sub">paquets ouverts avec amour</div>
+                </div>
+            </div>
+
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-header">
+                    <span>SA 12 (27.12.2026)</span>
+                    <span id="progressPercent">0%</span>
+                    <span>SA 40 (07.07.2027)</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtres de la grille -->
+        <nav class="filters-row" aria-label="Filtrer les trimestres">
+            <button class="filter-btn active" data-filter="all" type="button">Tous (29)</button>
+            <button class="filter-btn" data-filter="T2" type="button">2ᵉ Trimestre (N° 1–16)</button>
+            <button class="filter-btn" data-filter="T3" type="button">3ᵉ Trimestre (N° 17–29)</button>
+            <button class="filter-btn" data-filter="opened" type="button">Ouverts</button>
+        </nav>
+
+        <!-- Grille des 29 paquets -->
+        <section id="calendarGrid" class="calendar-grid" aria-label="Liste des 29 paquets"></section>
+
+        <!-- Panneau privé Mode Papa : Suivi des achats & Budget -->
+        <section id="dadShoppingPanel" class="dad-panel hidden" aria-label="Suivi des achats et du budget">
+            <div class="dad-panel-header">
+                <div>
+                    <div class="dad-tag">Espace privé Papa</div>
+                    <h2>Suivi des achats &amp; Budget</h2>
+                    <p class="dad-panel-sub">Cochez les articles au fur et à mesure de vos achats (sauvegardé automatiquement sur cet appareil).</p>
+                </div>
+                <button id="lockPanelBtn" class="btn-dark" type="button">🔒 Verrouiller le Mode Papa</button>
+            </div>
+
+            <div class="budget-grid">
+                <div class="budget-card">
+                    <div class="budget-lbl">Total déjà dépensé</div>
+                    <div id="budgetSpent" class="budget-val">0.00 CHF</div>
+                    <div id="budgetSpentDetail" class="budget-detail">Galaxus + Mamalicious</div>
+                </div>
+                <div class="budget-card">
+                    <div class="budget-lbl">Reste estimé</div>
+                    <div id="budgetRemaining" class="budget-val terracotta">0.00 CHF</div>
+                    <div id="budgetRemainingCount" class="budget-detail">0 articles à acheter</div>
+                </div>
+                <div class="budget-card gold-border">
+                    <div class="budget-lbl">Budget global estimé</div>
+                    <div id="budgetTotal" class="budget-val">0.00 CHF</div>
+                    <div class="budget-detail">Total achats réels + estimations</div>
+                </div>
+                <div class="budget-card">
+                    <div class="budget-lbl">Avancement des achats</div>
+                    <div id="shopProgress" class="budget-val">0 / 26</div>
+                    <div id="shopProgressDetail" class="budget-detail">hors 3 moments famille</div>
+                </div>
+            </div>
+
+            <div class="shop-filters">
+                <button class="shop-filter-btn active" data-shop="all" type="button">Tous</button>
+                <button class="shop-filter-btn" data-shop="bought" type="button">Déjà acheté</button>
+                <button class="shop-filter-btn" data-shop="tobuy" type="button">À acheter</button>
+                <button class="shop-filter-btn" data-shop="family" type="button">Famille / Symbolique</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="shop-table">
+                    <thead>
+                        <tr>
+                            <th style="width:52px;text-align:center;">Fait</th>
+                            <th>Paquet</th>
+                            <th>Date / SA</th>
+                            <th>Article</th>
+                            <th>Source</th>
+                            <th style="text-align:right;">Prix (CHF)</th>
+                            <th style="text-align:center;">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shoppingTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>Fait avec tout mon amour pour attendre l'arrivée de notre bébé • 27.12.2026 – 07.07.2027</p>
+        <div class="footer-actions">
+            <button id="resetOpenedBtn" class="btn-reset-link hidden" type="button">Réinitialiser les paquets ouverts</button>
+            <button id="dadToggleBtn" class="btn-dad-toggle" type="button">🔒 Mode Aperçu (Papa)</button>
+        </div>
+    </footer>
+
+    <!-- Modale d'ouverture d'un paquet -->
+    <div id="giftModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <button id="closeGiftModal" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+            <div id="modalMeta" class="modal-meta-pill">SA 12 • 27.12.2026</div>
+            <h2 id="modalTitle" class="modal-title">Ouvre le paquet n° 1</h2>
+            <div id="modalSvgStage" class="modal-svg-stage"></div>
+            <div id="modalGiftName" class="modal-gift-name"></div>
+            <p id="modalMessage" class="modal-message"></p>
+            <button id="modalDoneBtn" class="btn-primary" type="button">Refermer ce joli souvenir</button>
+        </div>
+    </div>
+
+    <!-- Modale mot de passe Mode Papa -->
+    <div id="pwdModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
+        <div class="modal-box small">
+            <button id="closePwdModal" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+            <h2 id="pwdModalTitle" class="modal-title" style="font-size:1.55rem;margin-bottom:6px;">Mode Aperçu (Papa)</h2>
+            <p style="font-size:0.84rem;color:var(--text-muted);">
+                Entrez le mot de passe pour déverrouiller tous les paquets et accéder au suivi des achats.
+            </p>
+            <form id="pwdForm">
+                <input id="pwdInput" class="pwd-input" type="password" placeholder="Mot de passe..." autocomplete="current-password">
+                <div id="pwdError" class="pwd-error hidden">Mot de passe incorrect.</div>
+                <button type="submit" class="btn-primary">Déverrouiller</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // CONFIGURATION & MOT DE PASSE MODE PAPA
+        // =========================================================
+        const DAD_PASSWORD = "papa2027";
+        const DUE_DATE = new Date("2027-07-07T08:00:00");
+        const STORAGE_OPENED = "grossesse_opened_v3";
+        const STORAGE_BOUGHT = "grossesse_bought_v3";
+
+        // =========================================================
+        // DONNÉES EXACTES DES 29 PAQUETS (en français)
+        // =========================================================
+        const GIFTS = [
+            { num: 1, date: "2026-12-27", displayDate: "27.12.2026", sa: 12, trimester: "T2", art: "oil",
+              name: "Weleda Huile de massage vergetures (100 ml)", price: 23.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Pour chouchouter ton joli ventre dès le début.",
+              message: "C'est le tout premier dimanche de notre compte à rebours ! Prends quelques minutes pour toi et ce joli ventre qui s'arrondit." },
+            { num: 2, date: "2027-01-03", displayDate: "03.01.2027", sa: 13, trimester: "T2", art: "tea",
+              name: "Salus Tisane bio de grossesse (64 g, 15 sachets)", price: 6.55, approx: false, source: "Galaxus", status: "bought",
+              hint: "Une pause chaude et toute douce pour toi.",
+              message: "En ce début d'année, installe-toi bien au chaud avec une tasse réconfortante. Tu le mérites tellement." },
+            { num: 3, date: "2027-01-10", displayDate: "10.01.2027", sa: 14, trimester: "T2", art: "cat",
+              name: "Kaloo Les Amis – Doudou Chamallow chat (18 x 6 cm)", price: 12.70, approx: false, source: "Galaxus", status: "bought",
+              hint: "Le tout premier petit compagnon de câlins de bébé.",
+              message: "Garde-le tout près de toi pour qu'il s'imprègne déjà de ton odeur avant la rencontre." },
+            { num: 4, date: "2027-01-17", displayDate: "17.01.2027", sa: 15, trimester: "T2", art: "pyjama",
+              name: "Mamalicious Pyjama de maternité MLTRINITY Night Set (Rose / Rose Brown, taille S)", price: 24.95, approx: false, source: "Mamalicious", status: "bought",
+              hint: "De la douceur pour tes nuits.",
+              message: "Pour des nuits encore plus douces et des matins tout en tendresse pendant cette belle aventure." },
+            { num: 5, date: "2027-01-24", displayDate: "24.01.2027", sa: 16, trimester: "T2", art: "pillow",
+              name: "Julius Zöllner Coussin d'allaitement / de grossesse (190 x 33 cm)", price: 42.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Ton futur meilleur allié pour mieux dormir.",
+              message: "Fini les nuits à chercher la bonne position ! Ce grand cocon va vite devenir ton indispensable." },
+            { num: 6, date: "2027-01-31", displayDate: "31.01.2027", sa: 17, trimester: "T2", art: "bola",
+              name: "Proud MaMa Bola de grossesse Sofie, cœur/rose (Argent)", price: 28.90, approx: false, source: "Galaxus", status: "bought",
+              hint: "Une douce mélodie que bébé entendra bientôt.",
+              message: "Chaque doux tintement accompagnera vos journées ensemble et bercera bébé avant même sa naissance." },
+            { num: 7, date: "2027-02-07", displayDate: "07.02.2027", sa: 18, trimester: "T2", art: "dressRed",
+              name: "Mamalicious Robe de maternité MLPALI Maternity Dress (Rouge / Lollipop Pink, taille S)", price: 69.90, approx: false, source: "Mamalicious", status: "bought",
+              hint: "Une touche de couleur pour rayonner.",
+              message: "Parce que tu es déjà radieuse, voici une jolie touche de couleur pour célébrer cette semaine." },
+            { num: 8, date: "2027-02-14", displayDate: "14.02.2027", sa: 19, trimester: "T2", art: "swaddle",
+              name: "Lot de langes en mousseline de coton", price: 22.00, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Un indispensable tout doux du quotidien avec bébé.",
+              message: "En ce dimanche de Saint-Valentin, on prépare tout en douceur le nid de notre plus beau trésor." },
+            { num: 9, date: "2027-02-21", displayDate: "21.02.2027", sa: 20, trimester: "T2", art: "book",
+              name: "La naissance en BD – Lucile Gomez (Français)", price: 23.90, approx: false, source: "Galaxus", status: "bought",
+              hint: "Une lecture drôle, tendre et décomplexée pour cette mi-parcours !",
+              message: "Déjà la mi-parcours ! Voici une bande dessinée pleine d'humour et de bienveillance pour aborder l'arrivée de bébé l'esprit léger." },
+            { num: 10, date: "2027-02-28", displayDate: "28.02.2027", sa: 21, trimester: "T2", art: "rattle",
+              name: "Hape Hochet « Gouttes de pluie »", price: 12.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Un joli son apaisant pour éveiller bébé.",
+              message: "Un doux bruit de pluie d'été pour éveiller tout en finesse la curiosité de bébé." },
+            { num: 11, date: "2027-03-07", displayDate: "07.03.2027", sa: 22, trimester: "T2", art: "gel",
+              name: "Weleda Gel jambes légères", price: 13.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Un moment de fraîcheur et de soulagement pour toi.",
+              message: "Un petit soin frais et apaisant pour prendre soin de tes jambes au quotidien (massage inclus !)." },
+            { num: 12, date: "2027-03-14", displayDate: "14.03.2027", sa: 23, trimester: "T2", art: "cape",
+              name: "Filibabba Cape de bain brodée à capuche en coton bio – Baleines (70 x 140 cm)", price: 30.90, approx: false, source: "Galaxus", status: "bought",
+              hint: "Pour envelopper bébé de chaleur après le bain.",
+              message: "J'ai déjà hâte de voir notre petit bout emmitouflé dans cette jolie capuche après son bain." },
+            { num: 13, date: "2027-03-21", displayDate: "21.03.2027", sa: 24, trimester: "T2", art: "dressBlack",
+              name: "Mamalicious Robe de maternité VMMNEWHALLIE Maternity Dress (Noir, taille S)", price: 59.90, approx: false, source: "Mamalicious", status: "bought",
+              hint: "Élégance et confort pour le printemps.",
+              message: "Chic, simple et confortable : une valeur sûre qui te mettra merveilleusement en valeur." },
+            { num: 14, date: "2027-03-28", displayDate: "28.03.2027", sa: 25, trimester: "T2", art: "letter", special: true,
+              name: "Lettre de ta sœur + sa petite attention", price: 0.00, approx: false, source: "Famille", status: "family",
+              hint: "Un moment rempli d'émotion qui vient de la famille.",
+              message: "Sors les mouchoirs... ta sœur avait envie de partager ce moment et de te dire combien elle vous aime." },
+            { num: 15, date: "2027-04-04", displayDate: "04.04.2027", sa: 26, trimester: "T2", art: "booties",
+              name: "Chaussons bébé Sterntaler", price: 16.00, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Pour garder ses tout petits pieds bien au chaud.",
+              message: "Ils sont si minuscules qu'on a encore du mal à réaliser qu'ils vont bientôt être portés !" },
+            { num: 16, date: "2027-04-11", displayDate: "11.04.2027", sa: 27, trimester: "T2", art: "clip",
+              name: "Attache-tétine BIBS", price: 14.50, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Petit, pratique et tellement mignon.",
+              message: "Un dernier petit indispensable tout joli avant de basculer ensemble dans le 3ᵉ trimestre." },
+            { num: 17, date: "2027-04-18", displayDate: "18.04.2027", sa: 28, trimester: "T3", art: "bib",
+              name: "Bavoir Esmée", price: 12.00, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Bienvenue dans le 3ᵉ trimestre ! Un allié anti-taches tout mignon.",
+              message: "Bienvenue dans le 3ᵉ trimestre ! On se rapproche tout doucement de la rencontre." },
+            { num: 18, date: "2027-04-25", displayDate: "25.04.2027", sa: 29, trimester: "T3", art: "brush",
+              name: "Brosse bébé en poils naturels Reer", price: 9.50, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Pour coiffer tout en douceur ses premiers cheveux.",
+              message: "Des poils ultra-doux pour ses premiers petits instants de coiffure et de détente." },
+            { num: 19, date: "2027-05-02", displayDate: "02.05.2027", sa: 30, trimester: "T3", art: "oil",
+              name: "Weleda Huile de massage du périnée (50 ml)", price: 13.50, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Pour préparer sereinement le grand jour.",
+              message: "Plus que dix semaines ! Un petit allié naturel pour préparer ce grand jour en toute sérénité." },
+            { num: 20, date: "2027-05-09", displayDate: "09.05.2027", sa: 31, trimester: "T3", art: "kit",
+              name: "Babymoov Set de soins pour bébé (9 accessoires)", price: 24.90, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Tout ce qu'il faut pour la trousse de toilette de bébé.",
+              message: "Tout ce qu'il faut bien rangé au même endroit pour prendre soin de notre bébé dès le retour à la maison." },
+            { num: 21, date: "2027-05-16", displayDate: "16.05.2027", sa: 32, trimester: "T3", art: "cream",
+              name: "Lansinoh Crème Lanoline HPA (40 ml)", price: 13.90, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Un soin doux et indispensable pour la maternité.",
+              message: "À glisser tout simplement dans la trousse de maternité pour un confort absolu dès les premiers jours." },
+            { num: 22, date: "2027-05-23", displayDate: "23.05.2027", sa: 33, trimester: "T3", art: "cards",
+              name: "Cartes étapes bébé (en français)", price: 17.50, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Pour immortaliser chaque première fois de bébé.",
+              message: "Un mois, premier sourire, première nuit... On va remplir la boîte à souvenirs de magnifiques photos !" },
+            { num: 23, date: "2027-05-30", displayDate: "30.05.2027", sa: 34, trimester: "T3", art: "letter", special: true,
+              name: "Lettre de ta Maman + sa petite attention", price: 0.00, approx: false, source: "Famille", status: "family",
+              hint: "Une douce attention remplie d'amour maternel.",
+              message: "Un moment suspendu entre une maman et sa fille qui s'apprête elle-même à devenir maman." },
+            { num: 24, date: "2027-06-06", displayDate: "06.06.2027", sa: 35, trimester: "T3", art: "cream",
+              name: "Weleda Calendula Bébé – Crème pour le change (75 ml)", price: 8.90, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Le grand classique naturel à glisser dans la valise de maternité.",
+              message: "La valise de maternité prend forme ! Une douceur naturelle indispensable pour la peau fragile de bébé." },
+            { num: 25, date: "2027-06-13", displayDate: "13.06.2027", sa: 36, trimester: "T3", art: "bottle",
+              name: "MAM Easy Start Anti-Colic Biberon (260 ml)", price: 11.50, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Prêt pour les premiers repas de bébé.",
+              message: "Plus qu'un petit mois... On peaufine les derniers détails pour l'accueillir sereinement." },
+            { num: 26, date: "2027-06-20", displayDate: "20.06.2027", sa: 37, trimester: "T3", art: "bottleBrush",
+              name: "MAM Goupillon pour biberons et tétines", price: 9.90, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Le duo parfait pour le paquet de la semaine dernière.",
+              message: "Le petit complice parfait du biberon de la semaine dernière... et d'une très belle surprise la semaine prochaine !" },
+            { num: 27, date: "2027-06-27", displayDate: "27.06.2027", sa: 38, trimester: "T3", art: "brezza", special: true,
+              name: "Baby Brezza Formula Pro Advanced", price: 250.00, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Le cadeau phare qui va sauver nos nuits ! (Regarde le grand carton).",
+              message: "Le voici enfin, le grand cadeau phare du calendrier ! Nos nuits avec bébé viennent de gagner de précieuses minutes." },
+            { num: 28, date: "2027-07-04", displayDate: "04.07.2027", sa: 39, trimester: "T3", art: "pads",
+              name: "Lansinoh Coussinets d'allaitement jetables (60 pcs)", price: 11.90, approx: true, source: "Galaxus", status: "tobuy",
+              hint: "Le dernier dimanche avant le terme, tout est prêt.",
+              message: "Notre tout dernier dimanche avant le terme. Tout est prêt pour le plus beau moment de notre vie." },
+            { num: 29, date: "2027-07-07", displayDate: "07.07.2027", sa: 40, trimester: "T3", art: "heartOutfit", special: true,
+              name: "Lettre d'amour du futur papa + tenue de naissance de bébé", price: 0.00, approx: false, source: "Famille", status: "family",
+              hint: "Le jour J est arrivé… Notre plus belle aventure commence.",
+              message: "Nous y sommes... Merci pour ces mois magiques. J'ai tellement hâte de découvrir notre bébé et de commencer cette vie à trois." }
+        ];
+
+        // =========================================================
+        // ILLUSTRATIONS SVG SUR MESURE (affichées uniquement en modale)
+        // =========================================================
+        function getGiftSVG(art) {
+            const icons = {
+                oil: `<svg viewBox="0 0 120 120" fill="none"><rect x="42" y="34" width="36" height="62" rx="12" fill="#F5EBD0" stroke="#D4AF37" stroke-width="3"/><rect x="49" y="18" width="22" height="16" rx="4" fill="#C98474"/><rect x="46" y="54" width="28" height="22" rx="4" fill="#FFFFFF"/><path d="M60 58c-5 6-5 11 0 14 5-3 5-8 0-14z" fill="#E8B4BC"/></svg>`,
+                tea: `<svg viewBox="0 0 120 120" fill="none"><path d="M30 50h52v22c0 16-12 26-26 26S30 88 30 72V50z" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/><path d="M82 56h8c8 0 12 6 12 12s-4 12-12 12h-8" stroke="#C98474" stroke-width="3" stroke-linecap="round"/><path d="M44 36c0-8 6-8 6-16M58 36c0-8 6-8 6-16M72 36c0-8 6-8 6-16" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/></svg>`,
+                cat: `<svg viewBox="0 0 120 120" fill="none"><path d="M36 46L30 22l22 14h16l22-14-6 24c6 8 8 20 8 30 0 18-14 28-32 28S28 94 28 76c0-10 2-22 8-30z" fill="#F7E8EA" stroke="#C98474" stroke-width="3"/><circle cx="48" cy="60" r="3.5" fill="#4A3F3D"/><circle cx="72" cy="60" r="3.5" fill="#4A3F3D"/><path d="M55 70l5 4 5-4" stroke="#C98474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                pyjama: `<svg viewBox="0 0 120 120" fill="none"><path d="M42 26l18 12 18-12 22 20-12 14-10-8v44H42V52l-10 8-12-14 22-20z" fill="#E8B4BC" stroke="#C98474" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="52" r="2.5" fill="#FFFFFF"/><circle cx="60" cy="66" r="2.5" fill="#FFFFFF"/><circle cx="60" cy="80" r="2.5" fill="#FFFFFF"/></svg>`,
+                pillow: `<svg viewBox="0 0 120 120" fill="none"><path d="M34 86c-14-16-14-46 6-58 20-12 46-4 52 14 6 18-6 36-22 36-10 0-16-6-16-16 0-8 6-14 14-14" stroke="#C98474" stroke-width="18" stroke-linecap="round"/><path d="M34 86c-14-16-14-46 6-58 20-12 46-4 52 14 6 18-6 36-22 36-10 0-16-6-16-16 0-8 6-14 14-14" stroke="#F7E8EA" stroke-width="12" stroke-linecap="round"/></svg>`,
+                bola: `<svg viewBox="0 0 120 120" fill="none"><path d="M44 16L60 44l16-28" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="68" r="26" fill="#E8B4BC" stroke="#D4AF37" stroke-width="4"/><path d="M60 58c-8-10-18-2-18 6 0 10 18 18 18 18s18-8 18-18c0-8-10-16-18-6z" fill="#FFFFFF"/></svg>`,
+                dressRed: `<svg viewBox="0 0 120 120" fill="none"><path d="M46 22h28l-4 24 22 52H28l22-52-4-24z" fill="#D9737B" stroke="#9E4A51" stroke-width="3" stroke-linejoin="round"/><path d="M44 46h32" stroke="#F7E8EA" stroke-width="3"/></svg>`,
+                dressBlack: `<svg viewBox="0 0 120 120" fill="none"><path d="M46 22h28l-4 24 22 52H28l22-52-4-24z" fill="#4A3F3D" stroke="#2F2726" stroke-width="3" stroke-linejoin="round"/><path d="M44 46h32" stroke="#D4AF37" stroke-width="2.5"/></svg>`,
+                swaddle: `<svg viewBox="0 0 120 120" fill="none"><rect x="26" y="34" width="68" height="26" rx="10" fill="#F7E8EA" stroke="#E8B4BC" stroke-width="3"/><rect x="22" y="54" width="76" height="26" rx="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="3"/><rect x="28" y="72" width="64" height="22" rx="10" fill="#F5EBD0" stroke="#C98474" stroke-width="2.5"/></svg>`,
+                book: `<svg viewBox="0 0 120 120" fill="none"><rect x="28" y="20" width="64" height="80" rx="8" fill="#F7E8EA" stroke="#C98474" stroke-width="3"/><rect x="28" y="20" width="14" height="80" rx="4" fill="#E8B4BC"/><rect x="50" y="34" width="32" height="24" rx="4" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/><path d="M50 70h30M50 80h22" stroke="#C98474" stroke-width="3" stroke-linecap="round"/></svg>`,
+                rattle: `<svg viewBox="0 0 120 120" fill="none"><rect x="44" y="20" width="32" height="80" rx="16" fill="#F5EBD0" stroke="#C98474" stroke-width="3"/><circle cx="54" cy="40" r="4" fill="#E8B4BC"/><circle cx="66" cy="52" r="4" fill="#D4AF37"/><circle cx="54" cy="64" r="4" fill="#C98474"/><circle cx="66" cy="76" r="4" fill="#E8B4BC"/><circle cx="56" cy="86" r="4" fill="#D4AF37"/></svg>`,
+                gel: `<svg viewBox="0 0 120 120" fill="none"><path d="M40 24h40l-6 66H46L40 24z" fill="#E6F2EC" stroke="#6E9E89" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="90" width="24" height="10" rx="3" fill="#6E9E89"/><path d="M60 44c-6 8-6 14 0 18 6-4 6-10 0-18z" fill="#6E9E89"/></svg>`,
+                cape: `<svg viewBox="0 0 120 120" fill="none"><path d="M60 20L24 58l14 42h44l14-42L60 20z" fill="#E8F1F5" stroke="#7AA2B8" stroke-width="3" stroke-linejoin="round"/><path d="M60 20c-14 14-20 26-20 34h40c0-8-6-20-20-34z" fill="#FFFFFF" stroke="#7AA2B8" stroke-width="3"/></svg>`,
+                letter: `<svg viewBox="0 0 120 120" fill="none"><rect x="20" y="34" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#C98474" stroke-width="3"/><path d="M22 38l38 30 38-30" stroke="#C98474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 66c-6-8-14-2-14 4 0 7 14 14 14 14s14-7 14-14c0-6-8-12-14-4z" fill="#E8B4BC"/></svg>`,
+                booties: `<svg viewBox="0 0 120 120" fill="none"><path d="M30 46h22v24c0 12 18 10 18 22H26c0-16 4-24 4-46z" fill="#E8B4BC" stroke="#C98474" stroke-width="3" stroke-linejoin="round"/><path d="M66 40h22v24c0 12 16 10 16 22H62c0-16 4-24 4-46z" fill="#F5EBD0" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/></svg>`,
+                clip: `<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="36" r="14" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/><path d="M60 50v26" stroke="#D4AF37" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 6"/><circle cx="60" cy="86" r="14" fill="none" stroke="#C98474" stroke-width="4"/></svg>`,
+                bib: `<svg viewBox="0 0 120 120" fill="none"><path d="M40 26a20 20 0 0 1 40 0v6c10 6 16 18 16 32 0 22-16 36-36 36S24 86 24 64c0-14 6-26 16-32v-6z" fill="#F7E8EA" stroke="#C98474" stroke-width="3"/><circle cx="60" cy="34" r="10" fill="#FDF8F5" stroke="#C98474" stroke-width="2.5"/></svg>`,
+                brush: `<svg viewBox="0 0 120 120" fill="none"><ellipse cx="60" cy="46" rx="26" ry="18" fill="#F5EBD0" stroke="#C98474" stroke-width="3"/><rect x="52" y="64" width="16" height="36" rx="8" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/></svg>`,
+                kit: `<svg viewBox="0 0 120 120" fill="none"><rect x="24" y="38" width="72" height="54" rx="12" fill="#F7E8EA" stroke="#C98474" stroke-width="3"/><path d="M46 38v-8a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v8" stroke="#C98474" stroke-width="3"/><path d="M24 60h72" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="5" fill="#D4AF37"/></svg>`,
+                cream: `<svg viewBox="0 0 120 120" fill="none"><path d="M42 22h36l-6 68H48L42 22z" fill="#F5EBD0" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="90" width="24" height="10" rx="3" fill="#C98474"/><circle cx="60" cy="54" r="9" fill="#FFFFFF"/></svg>`,
+                cards: `<svg viewBox="0 0 120 120" fill="none"><rect x="26" y="30" width="48" height="64" rx="8" transform="rotate(-10 26 30)" fill="#F7E8EA" stroke="#E8B4BC" stroke-width="3"/><rect x="42" y="24" width="48" height="68" rx="8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="3"/><path d="M66 48c-5-7-12-2-12 3 0 6 12 12 12 12s12-6 12-12c0-5-7-10-12-3z" fill="#E8B4BC"/></svg>`,
+                bottle: `<svg viewBox="0 0 120 120" fill="none"><rect x="42" y="42" width="36" height="54" rx="10" fill="#FFFFFF" stroke="#C98474" stroke-width="3"/><path d="M48 42V32h24v10" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/><path d="M54 32v-8a6 6 0 0 1 12 0v8" fill="#F5EBD0" stroke="#D4AF37" stroke-width="2.5"/><path d="M42 66h36" stroke="#E8B4BC" stroke-width="3"/></svg>`,
+                bottleBrush: `<svg viewBox="0 0 120 120" fill="none"><path d="M60 24v74" stroke="#C98474" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="36" rx="18" ry="12" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/><circle cx="60" cy="96" r="6" fill="#D4AF37"/></svg>`,
+                brezza: `<svg viewBox="0 0 120 120" fill="none"><rect x="30" y="22" width="60" height="78" rx="14" fill="#FFFFFF" stroke="#4A3F3D" stroke-width="3"/><rect x="42" y="34" width="36" height="20" rx="6" fill="#F5EBD0" stroke="#D4AF37" stroke-width="2.5"/><rect x="46" y="66" width="28" height="24" rx="6" fill="#E8B4BC"/></svg>`,
+                pads: `<svg viewBox="0 0 120 120" fill="none"><circle cx="48" cy="60" r="24" fill="#F7E8EA" stroke="#E8B4BC" stroke-width="3"/><circle cx="72" cy="60" r="24" fill="#FFFFFF" stroke="#D4AF37" stroke-width="3"/></svg>`,
+                heartOutfit: `<svg viewBox="0 0 120 120" fill="none"><path d="M60 32c-16-20-38-4-38 14 0 24 38 46 38 46s38-22 38-46c0-18-22-34-38-14z" fill="#E8B4BC" stroke="#C98474" stroke-width="3"/><path d="M60 44c-8-10-18-2-18 6 0 12 18 22 18 22s18-10 18-22c0-8-10-16-18-6z" fill="#FFFFFF"/></svg>`
+            };
+            return icons[art] || icons.letter;
+        }
+
+        // =========================================================
+        // ÉTAT DE L'APPLICATION
+        // =========================================================
+        let openedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_OPENED) || "[]"));
+        const defaultBought = GIFTS.filter(g => g.status === "bought").map(g => g.num);
+        let boughtSet = new Set(JSON.parse(localStorage.getItem(STORAGE_BOUGHT) || JSON.stringify(defaultBought)));
+        let dadMode = false;
+        let currentFilter = "all";
+        let currentShopFilter = "all";
+
+        function isDateUnlocked(gift) {
+            if (dadMode) return true;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const gDate = new Date(gift.date + "T00:00:00");
+            return today >= gDate;
+        }
+
+        function saveOpened() {
+            localStorage.setItem(STORAGE_OPENED, JSON.stringify([...openedSet]));
+        }
+
+        function saveBought() {
+            localStorage.setItem(STORAGE_BOUGHT, JSON.stringify([...boughtSet]));
+        }
+
+        // =========================================================
+        // COMPTE À REBOURS EN TEMPS RÉEL
+        // =========================================================
+        function updateCountdown() {
+            const now = new Date();
+            const diff = DUE_DATE - now;
+            if (diff <= 0) {
+                document.getElementById("cdDays").textContent = "0";
+                document.getElementById("cdHours").textContent = "0";
+                document.getElementById("cdMins").textContent = "0";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            document.getElementById("cdDays").textContent = String(days);
+            document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        }
+
+        function updateDashboard() {
+            const openedCount = openedSet.size;
+            const pct = Math.round((openedCount / GIFTS.length) * 100);
+            document.getElementById("progressCount").textContent = `${openedCount} / ${GIFTS.length}`;
+            document.getElementById("progressPercent").textContent = `${pct}%`;
+            document.getElementById("progressFill").style.width = `${pct}%`;
+
+            // Trouver le prochain paquet non ouvert
+            const nextGift = GIFTS.find(g => !openedSet.has(g.num)) || GIFTS[GIFTS.length - 1];
+            document.getElementById("nextGiftTitle").textContent = `Paquet n° ${nextGift.num}`;
+            const dayWord = nextGift.num === 29 ? "Mercredi" : "Dimanche";
+            document.getElementById("nextGiftDate").textContent = `${dayWord} ${nextGift.displayDate} (SA ${nextGift.sa})`;
+        }
+
+        // =========================================================
+        // RENDU DE LA GRILLE DES 29 CARTES (Épurée, sans SVG)
+        // =========================================================
+        function renderCalendar() {
+            const grid = document.getElementById("calendarGrid");
+            grid.innerHTML = "";
+
+            const filtered = GIFTS.filter(g => {
+                if (currentFilter === "T2") return g.trimester === "T2";
+                if (currentFilter === "T3") return g.trimester === "T3";
+                if (currentFilter === "opened") return openedSet.has(g.num);
+                return true;
+            });
+
+            filtered.forEach(gift => {
+                const unlocked = isDateUnlocked(gift);
+                const opened = openedSet.has(gift.num);
+
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = `gift-card ${unlocked ? "unlocked" : "locked"} ${opened ? "opened" : ""} ${gift.special ? "special" : ""}`;
+
+                let bodyHTML = "";
+                let footerBadge = "";
+
+                if (!unlocked) {
+                    bodyHTML = `
+                        <div class="lock-line">🔒 Paquet verrouillé</div>
+                        <div class="hint-text">« ${gift.hint} »</div>
+                    `;
+                    footerBadge = `<span class="status-badge status-locked">Bientôt</span>`;
+                } else if (opened) {
+                    bodyHTML = `<div class="gift-title">${gift.name}</div>`;
+                    footerBadge = `<span class="status-badge status-opened">✓ Ouvert</span>`;
+                } else {
+                    bodyHTML = `
+                        <div class="lock-line" style="color:var(--terracotta-dark);">✨ Prêt à ouvrir !</div>
+                        <div class="hint-text">Clique ici pour découvrir ta surprise…</div>
+                    `;
+                    footerBadge = `<span class="status-badge status-ready">Ouvrir</span>`;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top">
+                            <div>
+                                <div class="packet-num">Paquet n° ${gift.num}</div>
+                                <div class="packet-meta">${gift.displayDate}</div>
+                            </div>
+                            <span class="sa-pill">SA ${gift.sa}</span>
+                        </div>
+                        <div class="card-body">${bodyHTML}</div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="color:var(--text-muted);">${gift.trimester === "T2" ? "2ᵉ trimestre" : "3ᵉ trimestre"}</span>
+                        ${footerBadge}
+                    </div>
+                `;
+
+                if (unlocked) {
+                    card.addEventListener("click", () => openGiftModal(gift));
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // =========================================================
+        // MODALE D'OUVERTURE & CONFETTIS
+        // =========================================================
+        function openGiftModal(gift) {
+            openedSet.add(gift.num);
+            saveOpened();
+            updateDashboard();
+            renderCalendar();
+
+            document.getElementById("modalMeta").textContent = `SA ${gift.sa} • ${gift.displayDate}`;
+            document.getElementById("modalTitle").textContent = `Ouvre le paquet n° ${gift.num}`;
+            document.getElementById("modalSvgStage").innerHTML = getGiftSVG(gift.art);
+            document.getElementById("modalGiftName").textContent = gift.name;
+            document.getElementById("modalMessage").textContent = `« ${gift.message} »`;
+            document.getElementById("giftModal").classList.remove("hidden");
+
+            launchConfetti();
+        }
+
+        function closeGiftModal() {
+            document.getElementById("giftModal").classList.add("hidden");
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById("confettiCanvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#E8B4BC", "#C98474", "#D4AF37", "#F5EBD0", "#FFFFFF"];
+            const particles = Array.from({ length: 70 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 120,
+                r: 4 + Math.random() * 5,
+                d: 2 + Math.random() * 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.random() * 10 - 5
+            }));
+
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.fillStyle = p.color;
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    p.y += p.d;
+                    p.x += Math.sin(frames * 0.05 + p.tilt) * 1.4;
+                });
+                frames++;
+                if (frames < 110) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            draw();
+        }
+
+        // =========================================================
+        // PANNEAU MODE PAPA : SUIVI DES ACHATS & BUDGET
+        // =========================================================
+        function renderShoppingPanel() {
+            let spentGalaxus = 0;
+            let spentMamalicious = 0;
+            let remaining = 0;
+            let remainingCount = 0;
+            let boughtCount = 0;
+            let totalPaidItems = 0;
+
+            GIFTS.forEach(g => {
+                if (g.status === "family") return;
+                totalPaidItems++;
+                if (boughtSet.has(g.num)) {
+                    boughtCount++;
+                    if (g.source === "Galaxus") spentGalaxus += g.price;
+                    else spentMamalicious += g.price;
+                } else {
+                    remaining += g.price;
+                    remainingCount++;
+                }
+            });
+
+            const totalSpent = spentGalaxus + spentMamalicious;
+            const totalGlobal = totalSpent + remaining;
+
+            document.getElementById("budgetSpent").textContent = `${totalSpent.toFixed(2)} CHF`;
+            document.getElementById("budgetSpentDetail").textContent = `Galaxus ${spentGalaxus.toFixed(2)} + Mamalicious ${spentMamalicious.toFixed(2)}`;
+            document.getElementById("budgetRemaining").textContent = `~${remaining.toFixed(2)} CHF`;
+            document.getElementById("budgetRemainingCount").textContent = `${remainingCount} article${remainingCount > 1 ? "s" : ""} à acheter`;
+            document.getElementById("budgetTotal").textContent = `~${totalGlobal.toFixed(2)} CHF`;
+            document.getElementById("shopProgress").textContent = `${boughtCount} / ${totalPaidItems}`;
+
+            const tbody = document.getElementById("shoppingTableBody");
+            tbody.innerHTML = "";
+
+            const rows = GIFTS.filter(g => {
+                if (currentShopFilter === "bought") return g.status !== "family" && boughtSet.has(g.num);
+                if (currentShopFilter === "tobuy") return g.status !== "family" && !boughtSet.has(g.num);
+                if (currentShopFilter === "family") return g.status === "family";
+                return true;
+            });
+
+            rows.forEach(g => {
+                const isFamily = g.status === "family";
+                const isBought = boughtSet.has(g.num);
+                const tr = document.createElement("tr");
+                tr.className = isFamily ? "row-family" : (isBought ? "" : "row-tobuy");
+
+                const priceTxt = isFamily ? "0.00" : `${g.approx ? "~" : ""}${g.price.toFixed(2)}`;
+                const chip = isFamily
+                    ? `<span class="chip chip-family">Famille</span>`
+                    : (isBought ? `<span class="chip chip-bought">Acheté</span>` : `<span class="chip chip-tobuy">À acheter</span>`);
+
+                tr.innerHTML = `
+                    <td style="text-align:center;">
+                        ${isFamily ? "♥" : `<input type="checkbox" class="shop-checkbox" data-num="${g.num}" ${isBought ? "checked" : ""}>`}
+                    </td>
+                    <td style="font-weight:800;white-space:nowrap;">N° ${g.num}</td>
+                    <td style="white-space:nowrap;"><strong>${g.displayDate}</strong><br><span style="font-size:0.72rem;color:var(--text-muted);">SA ${g.sa}</span></td>
+                    <td style="font-weight:700;">${g.name}</td>
+                    <td style="color:var(--text-muted);font-weight:700;white-space:nowrap;">${g.source}</td>
+                    <td style="text-align:right;font-weight:800;white-space:nowrap;">${priceTxt}</td>
+                    <td style="text-align:center;">${chip}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            tbody.querySelectorAll(".shop-checkbox").forEach(cb => {
+                cb.addEventListener("change", (e) => {
+                    const num = Number(e.target.dataset.num);
+                    if (e.target.checked) boughtSet.add(num);
+                    else boughtSet.delete(num);
+                    saveBought();
+                    renderShoppingPanel();
+                });
+            });
+        }
+
+        function setDadMode(enabled) {
+            dadMode = enabled;
+            document.getElementById("previewBanner").classList.toggle("hidden", !dadMode);
+            document.getElementById("dadShoppingPanel").classList.toggle("hidden", !dadMode);
+            document.getElementById("resetOpenedBtn").classList.toggle("hidden", !dadMode);
+            document.getElementById("dadToggleBtn").textContent = dadMode ? "🔒 Verrouiller le Mode Papa" : "🔒 Mode Aperçu (Papa)";
+            if (dadMode) renderShoppingPanel();
+            renderCalendar();
+        }
+
+        // =========================================================
+        // INITIALISATION & ÉVÉNEMENTS
+        // =========================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            updateCountdown();
+            setInterval(updateCountdown, 30000);
+            updateDashboard();
+            renderCalendar();
+
+            // Filtres de trimestres
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentFilter = btn.dataset.filter;
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderCalendar();
+                });
+            });
+
+            // Filtres achats Mode Papa
+            document.querySelectorAll(".shop-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentShopFilter = btn.dataset.shop;
+                    document.querySelectorAll(".shop-filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderShoppingPanel();
+                });
+            });
+
+            // Modale cadeau
+            document.getElementById("closeGiftModal").addEventListener("click", closeGiftModal);
+            document.getElementById("modalDoneBtn").addEventListener("click", closeGiftModal);
+            document.getElementById("giftModal").addEventListener("click", (e) => {
+                if (e.target.id === "giftModal") closeGiftModal();
+            });
+
+            // Mode Papa + Mot de passe
+            const pwdModal = document.getElementById("pwdModal");
+            const pwdInput = document.getElementById("pwdInput");
+            const pwdError = document.getElementById("pwdError");
+
+            document.getElementById("dadToggleBtn").addEventListener("click", () => {
+                if (dadMode) {
+                    setDadMode(false);
+                } else {
+                    pwdInput.value = "";
+                    pwdError.classList.add("hidden");
+                    pwdModal.classList.remove("hidden");
+                    setTimeout(() => pwdInput.focus(), 60);
+                }
+            });
+
+            document.getElementById("lockBannerBtn").addEventListener("click", () => setDadMode(false));
+            document.getElementById("lockPanelBtn").addEventListener("click", () => setDadMode(false));
+            document.getElementById("closePwdModal").addEventListener("click", () => pwdModal.classList.add("hidden"));
+            pwdModal.addEventListener("click", (e) => {
+                if (e.target.id === "pwdModal") pwdModal.classList.add("hidden");
+            });
+
+            document.getElementById("pwdForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (pwdInput.value.trim() === DAD_PASSWORD) {
+                    pwdModal.classList.add("hidden");
+                    setDadMode(true);
+                } else {
+                    pwdError.classList.remove("hidden");
+                    pwdInput.select();
+                }
+            });
+
+            document.getElementById("resetOpenedBtn").addEventListener("click", () => {
+                openedSet.clear();
+                saveOpened();
+                updateDashboard();
+                renderCalendar();
+            });
+        });
+    </script>
+</body>
+</html>
