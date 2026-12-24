@@ -1004,7 +1004,7 @@
             <div class="dad-panel-header">
                 <div>
                     <div class="dad-tag">Espace privé Papa</div>
-                    <h2>Suivi des achats &amp; Budget</h2>
+                    <h2>Suivi des achats & Budget</h2>
                     <p class="dad-panel-sub">Cochez les articles au fur et à mesure de vos achats (sauvegardé automatiquement sur cet appareil).</p>
                 </div>
                 <button id="lockPanelBtn" class="btn-dark" type="button">🔒 Verrouiller le Mode Papa</button>
@@ -1071,7 +1071,7 @@
     <!-- Modale d'ouverture d'un paquet -->
     <div id="giftModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
-            <button id="closeGiftModal" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+            <button id="closeGiftModal" class="modal-close" type="button" aria-label="Fermer">×</button>
             <div id="modalMeta" class="modal-meta-pill">SA 12 • 27.12.2026</div>
             <h2 id="modalTitle" class="modal-title">Ouvre le paquet n° 1</h2>
             <div id="modalSvgStage" class="modal-svg-stage"></div>
@@ -1084,7 +1084,7 @@
     <!-- Modale mot de passe Mode Papa -->
     <div id="pwdModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
         <div class="modal-box small">
-            <button id="closePwdModal" class="modal-close" type="button" aria-label="Fermer">&times;</button>
+            <button id="closePwdModal" class="modal-close" type="button" aria-label="Fermer">×</button>
             <h2 id="pwdModalTitle" class="modal-title" style="font-size:1.55rem;margin-bottom:6px;">Mode Aperçu (Papa)</h2>
             <p style="font-size:0.84rem;color:var(--text-muted);">
                 Entrez le mot de passe pour déverrouiller tous les paquets et accéder au suivi des achats.
@@ -1107,29 +1107,29 @@
         const STORAGE_BOUGHT = "grossesse_bought_v3";
 
         // =========================================================
-        // DONNÉES EXACTES DES 29 PAQUETS (en français)
+        // DONNÉES EXACTES DES 29 PAQUETS (rotation 5 -> 1 -> 3 -> 5)
         // =========================================================
         const GIFTS = [
-            { num: 1, date: "2026-12-27", displayDate: "27.12.2026", sa: 12, trimester: "T2", art: "oil",
-              name: "Weleda Huile de massage vergetures (100 ml)", price: 23.50, approx: false, source: "Galaxus", status: "bought",
-              hint: "Pour chouchouter ton joli ventre dès le début.",
-              message: "C'est le tout premier dimanche de notre compte à rebours ! Prends quelques minutes pour toi et ce joli ventre qui s'arrondit." },
+            { num: 1, date: "2026-12-27", displayDate: "27.12.2026", sa: 12, trimester: "T2", art: "pillow",
+              name: "Julius Zöllner Coussin d'allaitement / de grossesse (190 x 33 cm)", price: 42.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Ton futur meilleur allié pour mieux dormir.",
+              message: "Fini les nuits à chercher la bonne position ! Ce grand cocon va vite devenir ton indispensable." },
             { num: 2, date: "2027-01-03", displayDate: "03.01.2027", sa: 13, trimester: "T2", art: "tea",
               name: "Salus Tisane bio de grossesse (64 g, 15 sachets)", price: 6.55, approx: false, source: "Galaxus", status: "bought",
               hint: "Une pause chaude et toute douce pour toi.",
               message: "En ce début d'année, installe-toi bien au chaud avec une tasse réconfortante. Tu le mérites tellement." },
-            { num: 3, date: "2027-01-10", displayDate: "10.01.2027", sa: 14, trimester: "T2", art: "cat",
-              name: "Kaloo Les Amis – Doudou Chamallow chat (18 x 6 cm)", price: 12.70, approx: false, source: "Galaxus", status: "bought",
-              hint: "Le tout premier petit compagnon de câlins de bébé.",
-              message: "Garde-le tout près de toi pour qu'il s'imprègne déjà de ton odeur avant la rencontre." },
+            { num: 3, date: "2027-01-10", displayDate: "10.01.2027", sa: 14, trimester: "T2", art: "oil",
+              name: "Weleda Huile de massage vergetures (100 ml)", price: 23.50, approx: false, source: "Galaxus", status: "bought",
+              hint: "Pour chouchouter ton joli ventre dès le début.",
+              message: "C'est le tout premier dimanche de notre compte à rebours ! Prends quelques minutes pour toi et ce joli ventre qui s'arrondit." },
             { num: 4, date: "2027-01-17", displayDate: "17.01.2027", sa: 15, trimester: "T2", art: "pyjama",
               name: "Mamalicious Pyjama de maternité MLTRINITY Night Set (Rose / Rose Brown, taille S)", price: 24.95, approx: false, source: "Mamalicious", status: "bought",
               hint: "De la douceur pour tes nuits.",
               message: "Pour des nuits encore plus douces et des matins tout en tendresse pendant cette belle aventure." },
-            { num: 5, date: "2027-01-24", displayDate: "24.01.2027", sa: 16, trimester: "T2", art: "pillow",
-              name: "Julius Zöllner Coussin d'allaitement / de grossesse (190 x 33 cm)", price: 42.50, approx: false, source: "Galaxus", status: "bought",
-              hint: "Ton futur meilleur allié pour mieux dormir.",
-              message: "Fini les nuits à chercher la bonne position ! Ce grand cocon va vite devenir ton indispensable." },
+            { num: 5, date: "2027-01-24", displayDate: "24.01.2027", sa: 16, trimester: "T2", art: "cat",
+              name: "Kaloo Les Amis – Doudou Chamallow chat (18 x 6 cm)", price: 12.70, approx: false, source: "Galaxus", status: "bought",
+              hint: "Le tout premier petit compagnon de câlins de bébé.",
+              message: "Garde-le tout près de toi pour qu'il s'imprègne déjà de ton odeur avant la rencontre." },
             { num: 6, date: "2027-01-31", displayDate: "31.01.2027", sa: 17, trimester: "T2", art: "bola",
               name: "Proud MaMa Bola de grossesse Sofie, cœur/rose (Argent)", price: 28.90, approx: false, source: "Galaxus", status: "bought",
               hint: "Une douce mélodie que bébé entendra bientôt.",
